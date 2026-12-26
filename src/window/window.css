@@ -1,0 +1,428 @@
+/*
+ * The launcher's window. Sizes are in em, and 1em follows the window's width, so
+ * the whole of it scales like a picture. Colours are the app's own
+ * (launcher/src/app.css).
+ */
+
+.app-frame {
+	container-type: inline-size;
+}
+
+.app {
+	--raised: #1b2539;
+	--surface: #131b2d;
+	--hair: rgb(255 255 255 / 9%);
+	overflow: hidden;
+	aspect-ratio: 16 / 10.4;
+	border: 1px solid rgb(255 255 255 / 14%);
+	border-radius: 0.8em;
+	background: #0a0f1c;
+	color: #d6dcea;
+	font-size: calc(100cqw / 66);
+	line-height: 1.35;
+	user-select: none;
+}
+.app svg:not([viewBox="0 0 467 181"]) {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+}
+.app small {
+	color: #8f9bb6;
+	font-size: 0.85em;
+}
+.app strong {
+	color: #fff;
+	font-weight: 600;
+}
+.app b {
+	color: #eef1f8;
+	font-weight: 500;
+}
+
+.app-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 2.4em;
+	padding: 0 1.1em;
+	border-bottom: 1px solid var(--hair);
+	background: #080c17;
+	color: #8f9bb6;
+	font-size: 0.85em;
+}
+.app .app-title svg {
+	width: 5em;
+	height: 0.85em;
+	fill: none;
+	stroke: #8f9bb6;
+	stroke-width: 1;
+}
+.app-body {
+	display: flex;
+	height: calc(100% - 2.04em);
+}
+
+.app-side {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 0.15em;
+	width: 15.5em;
+	padding: 0.6em;
+	border-right: 1px solid var(--hair);
+	background: #080c17;
+}
+.app-side p {
+	margin: 1em 0.7em 0.3em;
+	color: #808daa;
+	font-size: 0.85em;
+}
+.app-brand {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.4em 0.6em 0.8em;
+	color: #8f9bb6;
+}
+.app-brand img {
+	width: 8.2em;
+}
+.app-nav {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	min-height: 2.6em;
+	padding: 0 0.7em;
+	border-radius: 0.5em;
+	color: #8f9bb6;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.app-nav > small {
+	margin-left: auto;
+	font-weight: 400;
+}
+.app-nav[data-on="true"] {
+	background: rgb(255 255 255 / 7%);
+	color: #fff;
+}
+.app-nav[data-on="true"]::before {
+	content: "";
+	position: absolute;
+	left: -0.6em;
+	width: 0.18em;
+	height: 1.2em;
+	background: #4689f7;
+}
+.app-game {
+	min-height: 3.1em;
+	color: #b0bad0;
+}
+.app-game > svg {
+	width: 2.2em;
+	height: 2.2em;
+	border-radius: 0.35em;
+}
+.app-game small {
+	display: block;
+	font-weight: 400;
+}
+.app-foot {
+	margin-top: auto;
+	padding-top: 0.5em;
+	border-top: 1px solid var(--hair);
+}
+
+.app-main {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+.app-screen {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: translateY(1.2em);
+	transition:
+		opacity 200ms ease,
+		transform 200ms var(--ease-out);
+}
+.app-screen[data-on="true"] {
+	opacity: 1;
+	transform: none;
+	transition-duration: 350ms, 450ms;
+}
+
+.app-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1.3em 1.6em;
+	font-size: 1em;
+}
+.app-head strong {
+	font-size: 1.45em;
+}
+.app-field {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	min-width: 17em;
+	padding: 0.6em 0.8em;
+	border: 1px solid var(--hair);
+	border-radius: 0.4em;
+	background: #080d19;
+	color: #8f9bb6;
+}
+.app-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.3em 1em;
+	padding: 0 1.6em;
+}
+.app-card svg {
+	display: block;
+	width: 100%;
+	aspect-ratio: 467 / 181;
+	margin-bottom: 0.6em;
+	border-radius: 0.5em;
+}
+.app-card b,
+.app-card small {
+	display: block;
+}
+
+/* Nothing to browse until the registry is in */
+.app-listed .app-card {
+	transition:
+		opacity 300ms ease,
+		transform 400ms var(--ease-out);
+}
+.app-listed[data-on="false"] .app-card {
+	opacity: 0;
+	transform: translateY(0.8em);
+	transition-duration: 150ms;
+}
+
+.app-shade {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: rgb(6 9 18 / 78%);
+	opacity: 0;
+	transition: opacity 250ms ease;
+}
+.app-shade[data-on="true"] {
+	opacity: 1;
+}
+.app-dialog {
+	display: grid;
+	gap: 1.1em;
+	width: 31em;
+	padding: 1.6em;
+	border: 1px solid rgb(255 255 255 / 12%);
+	border-radius: 0.6em;
+	background: var(--surface);
+	transform: scale(0.96);
+	transition: transform 300ms var(--ease-out);
+}
+.app-shade[data-on="true"] .app-dialog {
+	transform: none;
+}
+.app-dialog > strong {
+	font-size: 1.25em;
+}
+.app-dialog .app-field {
+	color: #eef1f8;
+}
+.app-found {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	padding: 0.9em;
+	border: 1px solid var(--hair);
+	border-radius: 0.4em;
+}
+.app-found small {
+	display: block;
+}
+.app-stack {
+	display: flex;
+}
+.app-stack svg {
+	width: 2.8em;
+	height: 2.8em;
+	border: 0.15em solid var(--surface);
+	border-radius: 0.5em;
+}
+.app-stack svg + svg {
+	margin-left: -1em;
+}
+.app-row {
+	display: flex;
+	gap: 0.6em;
+}
+.app-dialog .app-row {
+	justify-content: flex-end;
+}
+
+.app-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.65em 1.1em;
+	border: 1px solid rgb(255 255 255 / 12%);
+	border-radius: 0.4em;
+	background: var(--raised);
+	color: #d6dcea;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.app-button[data-primary] {
+	background: #2563eb;
+	color: #fff;
+}
+
+.app-instance,
+.app-instance > svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.app .app-instance > svg {
+	width: 100%;
+	height: 70%;
+}
+.app-dock {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 1.8em 2em 2em;
+	background: #0a0f1c;
+}
+.app-dock > strong {
+	display: block;
+	font-size: 2.3em;
+	line-height: 1.15;
+}
+.app-dock > p {
+	margin: 0.5em 0 1.1em;
+	color: #b0bad0;
+}
+.app-facts {
+	display: flex;
+	gap: 2.2em;
+	margin-bottom: 1.3em;
+	color: #eef1f8;
+	font-weight: 500;
+}
+.app-facts small {
+	display: block;
+	font-weight: 400;
+}
+.app-dock > .app-row {
+	height: 7.3em;
+	align-items: center;
+}
+.app-progress {
+	display: grid;
+	align-content: center;
+	gap: 0.7em;
+	height: 7.3em;
+	padding: 0 1.1em;
+	border: 1px solid var(--hair);
+	border-radius: 0.5em;
+	background: var(--surface);
+}
+.app-progress > div {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+}
+.app-progress code {
+	flex: 1;
+	color: #808daa;
+	font-size: 0.8em;
+}
+.app-progress em {
+	color: #a9c8ff;
+	font-style: normal;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.app-progress small {
+	flex: 1;
+	font-variant-numeric: tabular-nums;
+}
+.app-progress .app-button {
+	padding: 0.35em 0.8em;
+}
+.app-progress > i {
+	display: block;
+	overflow: hidden;
+	height: 0.35em;
+	border-radius: 1em;
+	background: rgb(255 255 255 / 8%);
+}
+.app-progress > i > i {
+	display: block;
+	height: 100%;
+	background: #4689f7;
+	transform-origin: left;
+}
+
+.app-hero {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	overflow: hidden;
+	height: 16em;
+	margin: 0 1.6em;
+	padding: 1.2em;
+	border-radius: 0.5em;
+}
+.app .app-hero > svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.app-hero > div {
+	position: relative;
+	margin: -0.8em;
+	padding: 0.8em 1.1em;
+	border-radius: 0.4em;
+	background: rgb(10 15 28 / 88%);
+}
+.app-hero > div > * {
+	display: block;
+}
+.app-hero strong {
+	font-size: 1.6em;
+}
+.app-hero .app-button {
+	position: relative;
+}
+.app-label {
+	margin: 1.6em 1.6em 0.8em;
+	color: #fff;
+	font-weight: 600;
+}
+
+/* A phone has no room for the sidebar: the page beside it fills the window */
+@container (max-width: 34rem) {
+	.app {
+		aspect-ratio: 1 / 0.86;
+		font-size: calc(100cqw / 44);
+	}
+	.app-side {
+		display: none;
+	}
+	.app-dialog {
+		width: 34em;
+	}
+}

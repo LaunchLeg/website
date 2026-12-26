@@ -1,0 +1,36 @@
+{
+	"name": "launchleg-website",
+	"private": true,
+	"version": "1.0.0",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build && yarn prerender",
+		"prerender": "vite build --ssr src/prerender.tsx --outDir node_modules/.prerender && node node_modules/.prerender/prerender.js",
+		"preview": "vite preview",
+		"typecheck": "tsc",
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	},
+	"dependencies": {
+		"@fontsource/roboto": "^5.3.0",
+		"@fontsource/roboto-mono": "^5.3.0",
+		"@remixicon/react": "^4.9.0",
+		"react": "^19.3.0",
+		"react-dom": "^19.3.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.14",
+		"@types/node": "^26.6.3",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.1.1",
+		"typescript": "~7.1.2",
+		"vite": "^8.3.7"
+	},
+	"engines": {
+		"node": ">=22.12"
+	},
+	"packageManager": "yarn@1.22.22"
+}
