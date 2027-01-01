@@ -3,7 +3,7 @@
 The website of [LaunchLeg](https://github.com/LaunchLeg/launcher), an open-source
 game launcher for Windows and Linux: **<https://launchleg.simonb50.xyz/>**
 
-It is one page, built with Vite, React and TypeScript. The blocks are drawn on
+It is one page, and a small one that opens shared games, built with Vite, React and TypeScript. The blocks are drawn on
 canvases by a small isometric engine, and most of them move as the page scrolls.
 
 ## Work on it
@@ -32,6 +32,7 @@ module.
 | `src/iso/` | The engine that moves and draws the blocks |
 | `src/scroll/` | What ties motion to scrolling |
 | `src/window/` | The picture of the launcher's window, with made-up games |
+| `open.html`, `src/open.ts` | `/open#apps/<game>`, the page behind the links players share |
 | `src/links.ts` | Addresses of the launcher's repository and docs |
 | `src/style.css` | Colours and layout |
 

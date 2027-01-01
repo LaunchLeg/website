@@ -723,6 +723,26 @@ details p {
 	font-size: 0.9375rem;
 }
 
+.open {
+	padding-block: clamp(3rem, 12vh, 8rem);
+}
+.open h1 {
+	max-width: 16ch;
+}
+.open p {
+	max-width: 34rem;
+	margin-top: 1.5rem;
+}
+.open .actions {
+	margin-top: 2rem;
+}
+.open .note {
+	font-size: 0.9375rem;
+}
+.open [hidden] {
+	display: none;
+}
+
 footer {
 	display: flex;
 	flex-wrap: wrap;

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Open in LaunchLeg</title>
+		<meta name="description" content="Someone shared a game with you. Open it in LaunchLeg, an open-source game launcher for Windows and Linux." />
+		<meta name="robots" content="noindex" />
+		<!-- Discord draws its preview's edge in this colour -->
+		<meta name="theme-color" content="#3b82f6" />
+		<!-- No og:url: it would lead previews to this page without the game -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="LaunchLeg" />
+		<meta property="og:title" content="Someone shared a game with you" />
+		<meta property="og:description" content="Open it in LaunchLeg, an open-source game launcher for Windows and Linux. You can download it from the link too." />
+		<meta property="og:image" content="https://launchleg.simonb50.xyz/og-open.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Someone shared a game with you. Open it in LaunchLeg." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	</head>
+	<body>
+		<header class="top wrap">
+			<a class="home" href="/">
+				<img src="/src/assets/logo.svg" alt="LaunchLeg" width="153" height="40" />
+			</a>
+		</header>
+		<main class="wrap open">
+			<h1 id="title">Open this game in LaunchLeg</h1>
+			<p id="text">
+				Someone shared a game with you. If your browser asks, let it open
+				LaunchLeg. Nothing installs until you choose to.
+			</p>
+			<noscript><p>This page needs JavaScript to read the link.</p></noscript>
+			<div class="actions">
+				<a class="button primary large" id="open" href="/" hidden>Open in LaunchLeg</a>
+				<a class="button large" id="download" href="/#download">Download LaunchLeg</a>
+			</div>
+			<p class="note" id="note" hidden>
+				Don't have LaunchLeg yet? Install it, start it once, then open this link
+				again.
+			</p>
+		</main>
+		<script type="module" src="/src/open.ts"></script>
+	</body>
+</html>
